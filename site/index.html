@@ -383,6 +383,8 @@ body.menu-open .burger i:last-child{transform:translateY(-3.25px) rotate(-45deg)
 .paper li::before{content:"";position:absolute;left:0;top:.6em;width:.4rem;height:.4rem;border-radius:50%;background:var(--brand)}
 .paper .stackline{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.25rem}
 .paper .stackline span{font-family:var(--mono);font-size:.72rem;color:var(--ink-2);background:rgba(255,255,255,.04);border:1px solid var(--line-2);border-radius:.5rem;padding:.3rem .6rem}
+.paper .ctas{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.paper .btn svg{width:1rem;height:1rem}
 
 /* ---------- skills ---------- */
 .skills{padding-block:clamp(5rem,10vw,8rem);border-top:1px solid var(--line)}
@@ -856,13 +858,15 @@ body.menu-open .burger i:last-child{transform:translateY(-3.25px) rotate(-45deg)
           <div class="meta"><span class="k">Undergraduate thesis</span><span>BRAC University</span><span>Computer Vision</span></div>
           <h3>Crowd Density Estimation</h3>
           <p class="q">How many people are in this crowd, and where are they packed tightest?</p>
-          <p class="d">With my thesis team, I built a deep learning pipeline that turns a crowd photo into a density map and a head count, for real-time crowd monitoring. The thesis was completed and defended.</p>
+          <p class="d">Our thesis, <em>Crowd Density Estimation in Religious and Public Gatherings</em>. With my thesis team, I built a deep learning pipeline that turns a crowd photo into a density map and a head count, for real-time crowd monitoring. The thesis was completed and defended, and the code is open source.</p>
           <ul>
-            <li>CSRNet++ backbone with CBAM attention to focus on crowded regions</li>
-            <li>Produces density heat maps that show where people are concentrated</li>
-            <li>Built for real-time use in crowd safety and monitoring</li>
+            <li>Compared CSRNet, a Hybrid CSRNet and our CSRNet++ with CBAM attention, plus a MambaVision-Count model</li>
+            <li>CSRNet++ adds attention for only about 0.1M extra parameters on top of the 16.3M CSRNet baseline</li>
+            <li>Trained and evaluated on JHU-CROWD++ and the Arbeitsplatz crowd dataset, with an L1 + SSIM + count loss</li>
+            <li>Produces density heat maps that show where people are packed tightest</li>
           </ul>
-          <div class="stackline"><span>Python</span><span>Deep learning</span><span>CSRNet++</span><span>CBAM attention</span><span>Computer vision</span></div>
+          <div class="stackline"><span>Python</span><span>PyTorch</span><span>CSRNet++</span><span>CBAM attention</span><span>MambaVision</span><span>Computer vision</span></div>
+          <div class="ctas"><a class="btn ghost" href="https://github.com/nuhanhabib/crowd-density-estimation-computer-vision-techniques" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5z"/></svg>Source on GitHub</a></div>
         </div>
       </article>
     </div>
