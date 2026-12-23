@@ -970,7 +970,7 @@ body.menu-open .burger i:last-child{transform:translateY(-3.25px) rotate(-45deg)
       <div><label for="f-name">Full name</label><input id="f-name" name="name" type="text" placeholder="Alex Rivera" autocomplete="name" required></div>
       <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" placeholder="you@email.com" autocomplete="email" required></div>
       <div><label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="4" placeholder="I'd love to talk about a web development role…" required></textarea></div>
-      <input type="text" name="_honey" id="f-honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+      <input type="checkbox" name="botcheck" id="f-bot" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
       <p class="err" id="f-err" role="alert"></p>
       <button class="btn primary" type="submit" id="f-submit">Send message</button>
     </form>
@@ -988,7 +988,7 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const EMAIL='16nuhan@gmail.com';
-const FORM_URL='https://formsubmit.co/ajax/'+EMAIL;
+const FORM_URL='https://api.web3forms.com/submit',FORM_KEY='__WEB3FORMS_KEY__'; // public key, safe in page code
 
 /* ------------------------------------------------------------------ socials */
 const ICONS={
@@ -1184,21 +1184,6 @@ function openModal(){if(modalOpen)return;if(menuOpen)closeMenu();modalOpen=true;
 function closeModal(){if(!modalOpen)return;modalOpen=false;modal.classList.remove('open');unlock();lastFocus&&lastFocus.focus({preventScroll:true});setTimeout(()=>{form.style.display='';ok.classList.remove('show')},300)}
 $$('[data-open-modal]').forEach(b=>b.addEventListener('click',openModal));
 $('#modal-close').onclick=closeModal;$('#modal-bd').onclick=closeModal;$('#ok-done').onclick=closeModal;
-// Regular form post, used when the browser can't reach the background endpoint.
-function postForm(fields){
-  const f=document.createElement('form');
-  f.method='POST';f.action='https://formsubmit.co/'+EMAIL;f.hidden=true;
-  for(const [k,v] of Object.entries({...fields,_next:location.origin+location.pathname+'?sent=1'})){
-    const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;f.append(i);
-  }
-  document.body.append(f);f.submit();
-}
-if(new URLSearchParams(location.search).get('sent')==='1'){
-  history.replaceState(null,'',location.pathname);
-  openModal();form.style.display='none';
-  $('#ok-text').textContent="Thanks. Your message is on its way to me and I'll reply to you by email.";
-  ok.classList.add('show');
-}
 form.addEventListener('submit',async e=>{
   e.preventDefault();
   const name=$('#f-name').value.trim(),email=$('#f-email').value.trim(),message=$('#f-msg').value.trim();
@@ -1207,19 +1192,18 @@ form.addEventListener('submit',async e=>{
   const btn=$('#f-submit'),err=$('#f-err'),subject='Portfolio message from '+name;
   if(btn.disabled)return;
   btn.disabled=true;btn.textContent='Sending…';err.classList.remove('show');
-  const fields={name,email,message,_replyto:email,_subject:subject,_template:'table',_honey:$('#f-honey').value};
+  const fields={access_key:FORM_KEY,name,email,message,subject,botcheck:$('#f-bot').checked};
   const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),20000);
   try{
     const res=await fetch(FORM_URL,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},
       body:JSON.stringify(fields)});
     const data=await res.json().catch(()=>({}));
-    if(!res.ok||String(data.success)!=='true')throw new Error(data.message||'HTTP '+res.status);
+    if(!res.ok||data.success!==true)throw new Error(data.message||data.body?.message||'HTTP '+res.status);
     form.reset();form.style.display='none';
     $('#ok-text').textContent=`Thanks, ${name.split(' ')[0]}. Your message is on its way to me and I'll reply to ${email}.`;
     ok.classList.add('show');
   }catch(ex){
     console.error('Contact form:',ex);
-    if(ex instanceof TypeError){postForm(fields);return}
     const q=encodeURIComponent,gmail=`https://mail.google.com/mail/?view=cm&fs=1&to=${q(EMAIL)}&su=${q(subject)}&body=${q(message)}`;
     err.innerHTML=`Sorry, I couldn't confirm that your message was sent. Try again, <a href="${gmail}" target="_blank" rel="noopener">send it with Gmail</a>, or write to ${EMAIL}.`;
     err.append(` (Reason: ${ex.name==='AbortError'?'no reply after 20 seconds':ex.message})`);
