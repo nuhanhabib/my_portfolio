@@ -162,15 +162,23 @@ body.menu-open .burger i:last-child{transform:translateY(-3.25px) rotate(-45deg)
 .hero .bg::after{content:"";position:absolute;width:70vmax;height:70vmax;right:-20vmax;top:-18vmax;background:radial-gradient(closest-side,rgba(87,144,230,.35),rgba(34,184,207,.12) 45%,transparent 70%);filter:blur(10px)}
 .spot{position:absolute;width:38rem;height:38rem;border-radius:50%;left:0;top:0;background:radial-gradient(closest-side,rgba(87,144,230,.16),transparent);transform:translate(-50%,-50%);transition:opacity .4s;opacity:0}
 .hero:hover .spot{opacity:1}
-.hero-main{flex:1;display:grid;align-items:center;gap:2.5rem;padding-top:7rem;padding-bottom:2rem;width:100%}
-@media (min-width:960px){.hero-main{grid-template-columns:1.25fr .75fr;gap:4rem}}
+.hero-main{position:relative;flex:1;display:flex;flex-direction:column;width:100%;padding-top:5.5rem;padding-bottom:2.5rem}
+.hero-main .intro{position:relative;z-index:3;margin-top:2rem}
+.hero-main .portrait{order:-2}
+.hero-main h1{order:-1}
+@media (min-width:960px){
+  .hero-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto;padding-top:6.5rem;padding-bottom:1.25rem}
+  .hero-main .intro{grid-area:1/1;align-self:center;margin:0;max-width:36rem;padding:1rem 2.5rem 1.5rem 0}
+  .hero-main h1{grid-area:2/1/3/3}
+}
 .typed{display:flex;align-items:center;gap:.6rem;font-family:var(--mono);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-hi)}
 .typed .rec{width:.5rem;height:.5rem;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:ping 2s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 10px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
 .typed .caret{display:inline-block;width:.55em;height:1.1em;background:var(--brand-hi);margin-left:2px;vertical-align:-.2em;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(3.4rem,10.5vw,9.5rem);line-height:.88;letter-spacing:-.05em;margin-top:1.5rem}
+.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(3.4rem,15.6vw,15.5rem);line-height:.88;letter-spacing:-.05em;position:relative;z-index:2;display:flex;justify-content:space-between;gap:.2em;text-shadow:0 .04em .25em rgba(6,10,20,.45);pointer-events:none}
 .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .grad{text-shadow:none}
 .hero h1 .ln span{display:block;transform:translateY(105%);transition:transform 1.2s var(--expo)}
 .loaded .hero h1 .ln span{transform:none}
 .loaded .hero h1 .ln:nth-child(2) span{transition-delay:.1s}
@@ -186,24 +194,29 @@ body.menu-open .burger i:last-child{transform:translateY(-3.25px) rotate(-45deg)
 .fade-up{opacity:0;transform:translateY(20px);transition:opacity 1s var(--expo),transform 1s var(--expo)}
 .loaded .fade-up{opacity:1;transform:none}
 
-/* portrait */
-.portrait{position:relative;justify-self:center;width:min(100%,25rem)}
-.portrait .frame{position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/5;border:1px solid var(--line-2);box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.03),0 0 80px -10px rgba(87,144,230,.35)}
-.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
-.portrait .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(6,10,20,.75))}
-.portrait .ring{position:absolute;inset:-1px;border-radius:var(--r-lg);padding:1px;background:conic-gradient(from var(--a,0deg),transparent 0 70%,var(--brand-hi) 80%,var(--teal) 88%,transparent 95%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite;pointer-events:none;z-index:2}
-@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
-@keyframes spin{to{--a:360deg}}
-.code-chip{position:absolute;z-index:3;left:-1.5rem;bottom:1.5rem;width:min(17rem,80%);border-radius:1rem;border:1px solid var(--line-2);background:rgba(10,16,32,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:.9rem 1rem;font-family:var(--mono);font-size:.72rem;line-height:1.7;box-shadow:0 20px 40px -20px rgba(0,0,0,.8)}
-.code-chip .bar{display:flex;gap:.35rem;margin-bottom:.55rem}
-.code-chip .bar i{width:.5rem;height:.5rem;border-radius:50%;background:#ff5f57}
-.code-chip .bar i:nth-child(2){background:#febc2e}.code-chip .bar i:nth-child(3){background:#28c840}
+/* portrait: cut-out photo standing on the hero, disc and code behind it */
+.portrait{position:relative;z-index:1;align-self:center;width:min(88%,23rem);margin-bottom:-4.2rem}
+.portrait img{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 24px 40px rgba(0,0,0,.45));-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.portrait .disc{position:absolute;left:50%;top:3%;width:112%;aspect-ratio:1;border-radius:50%;transform:translateX(-50%);background:linear-gradient(145deg,var(--brand) 5%,rgba(34,184,207,.45) 38%,rgba(15,47,99,.35) 62%,transparent 88%);box-shadow:0 0 120px -20px rgba(87,144,230,.55)}
+@media (min-width:960px){
+  .portrait{position:absolute;right:calc(var(--gut) + 1vw);bottom:0;margin:0;width:auto;height:min(calc(100% - 5.25rem),56vw)}
+  .portrait img{width:auto;height:100%}
+}
+/* glowing code behind the portrait */
+.hero-code{position:absolute;inset:4.75rem 0 0 0;overflow:hidden;font-family:var(--mono);white-space:pre;color:#a9c4f5;-webkit-mask-image:linear-gradient(90deg,transparent 45%,#000 60%),linear-gradient(#000 60%,transparent 95%);mask-image:linear-gradient(90deg,transparent 45%,#000 60%),linear-gradient(#000 60%,transparent 95%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.hero-code pre{position:absolute;margin:0;font:inherit;text-shadow:0 0 14px currentColor}
+.hero-code .c1{left:49%;top:3%;font-size:1rem;line-height:1.9;opacity:.68;filter:blur(.6px)}
+.hero-code .c2{right:-2rem;top:16%;font-size:1.15rem;line-height:2;opacity:.55;filter:blur(1.6px)}
+.hero-code .k{color:#c792ea}.hero-code .s{color:#5fe3d2}.hero-code .p{color:#82aaff}
+@media (max-width:959px){
+  .hero-code{bottom:auto;height:34rem;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+  .hero-code .c1{left:1rem;top:1%;font-size:.72rem}.hero-code .c2{top:42%;font-size:.8rem}
+}
 .k{color:#c792ea}.s{color:#c3e88d}.p{color:#82aaff}.n{color:#f78c6c}.cm{color:var(--muted)}
-.badge-chip{position:absolute;z-index:3;right:-1rem;top:1.5rem;display:flex;align-items:center;gap:.6rem;border-radius:var(--pill);border:1px solid var(--line-2);background:rgba(10,16,32,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:.55rem .95rem .55rem .6rem;font-size:.8rem}
+.badge-chip{position:absolute;z-index:3;right:-1.5rem;top:34%;display:flex;align-items:center;gap:.6rem;border-radius:var(--pill);border:1px solid var(--line-2);background:rgba(10,16,32,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:.55rem .95rem .55rem .6rem;font-size:.8rem}
 .badge-chip b{display:grid;place-items:center;min-width:2rem;height:2rem;border-radius:50%;background:var(--brand);font-family:var(--display);font-size:.85rem}
-@media (max-width:959px){.portrait{width:min(100%,21rem)}.code-chip{left:-.5rem}.badge-chip{right:-.5rem}}
+@media (max-width:959px){.badge-chip{display:none}}
 .float{animation:float 6s ease-in-out infinite}
-.float.d{animation-delay:-3s}
 @keyframes float{50%{transform:translateY(-10px)}}
 
 .hero-bar{width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding-block:1.5rem 2rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border-top:1px solid var(--line)}
@@ -569,11 +582,42 @@ body.menu-open .burger i:last-child{transform:translateY(-3.25px) rotate(-45deg)
 <main>
 <!-- ================= HERO ================= -->
 <section class="hero" id="top" aria-label="Introduction">
-  <div class="bg" aria-hidden="true"><div class="spot" id="spot"></div></div>
+  <div class="bg" aria-hidden="true">
+    <div class="hero-code"><pre class="c1"><span class="k">const</span> express = <span class="p">require</span>(<span class="s">'express'</span>);
+<span class="k">const</span> app = <span class="p">express</span>();
+
+app.<span class="p">get</span>(<span class="s">'/projects'</span>, <span class="k">async</span> (req, res) =&gt; {
+  <span class="k">try</span> {
+    <span class="k">const</span> list = <span class="k">await</span> <span class="p">findProjects</span>();
+    res.<span class="p">json</span>(list);
+  } <span class="k">catch</span> (error) {
+    res.<span class="p">status</span>(500).<span class="p">end</span>();
+  }
+});
+
+<span class="k">const</span> nuhan = {
+  role: <span class="s">'developer'</span>,
+  city: <span class="s">'Dhaka'</span>,
+  openToWork: <span class="k">true</span>
+};
+
+app.<span class="p">listen</span>(3000);</pre><pre class="c2"><span class="k">import</span> torch
+<span class="k">from</span> model <span class="k">import</span> CSRNet
+
+model = <span class="p">CSRNet</span>()
+model.<span class="p">eval</span>()
+
+<span class="k">def</span> <span class="p">count</span>(image):
+    density = <span class="p">model</span>(image)
+    <span class="k">return</span> density.<span class="p">sum</span>()
+
+<span class="k">for</span> frame <span class="k">in</span> video:
+    <span class="p">print</span>(<span class="p">count</span>(frame))</pre></div>
+    <div class="spot" id="spot"></div>
+  </div>
   <div class="wrap hero-main">
-    <div>
+    <div class="intro">
       <p class="typed fade-up"><span class="rec" aria-hidden="true"></span><span class="sr-only">Software and web developer</span><span aria-hidden="true">&gt; <span id="typed"></span><span class="caret"></span></span></p>
-      <h1 aria-label="Nuhan Habib"><span class="ln" aria-hidden="true"><span>Nuhan</span></span> <span class="ln" aria-hidden="true"><span class="grad">Habib</span></span></h1>
       <p class="lead fade-up" style="transition-delay:.25s">I'm a software and web developer and a CSE graduate of <strong class="uline">BRAC University</strong>. I build web apps with PHP and MySQL, and work in Python on machine learning, computer vision and 3D graphics.</p>
       <p class="lead fade-up" style="transition-delay:.35s">I like writing code that is clear, useful and actually finished.</p>
       <div class="socials fade-up" style="transition-delay:.45s" data-socials></div>
@@ -583,18 +627,12 @@ body.menu-open .burger i:last-child{transform:translateY(-3.25px) rotate(-45deg)
       </div>
     </div>
 
+    <h1 aria-label="Nuhan Habib"><span class="ln" aria-hidden="true"><span>Nuhan</span></span> <span class="ln" aria-hidden="true"><span class="grad">Habib</span></span></h1>
+
     <figure class="portrait fade-up" style="transition-delay:.3s">
-      <div class="frame"><img src="img/headshot.webp" alt="Portrait of Nuhan Habib" fetchpriority="high"></div>
-      <div class="ring" aria-hidden="true"></div>
+      <div class="disc" aria-hidden="true"></div>
+      <img src="img/nuhan-hero.webp" width="709" height="1058" alt="Nuhan Habib smiling with arms crossed" fetchpriority="high">
       <div class="badge-chip float" aria-hidden="true"><b>20+</b>projects on GitHub</div>
-      <div class="code-chip float d" aria-hidden="true">
-        <div class="bar"><i></i><i></i><i></i></div>
-        <div><span class="k">const</span> <span class="p">nuhan</span> = {</div>
-        <div>&nbsp;&nbsp;role: <span class="s">'developer'</span>,</div>
-        <div>&nbsp;&nbsp;stack: [<span class="s">'php'</span>, <span class="s">'python'</span>],</div>
-        <div>&nbsp;&nbsp;openToWork: <span class="n">true</span></div>
-        <div>};</div>
-      </div>
     </figure>
   </div>
   <div class="wrap hero-bar">
@@ -618,7 +656,7 @@ body.menu-open .burger i:last-child{transform:translateY(-3.25px) rotate(-45deg)
 <section class="about" id="about" aria-labelledby="about-title">
   <div class="wrap about-grid">
     <aside class="side reveal">
-      <div class="pic"><img src="img/headshot.webp" alt="Nuhan Habib" loading="lazy"></div>
+      <div class="pic"><img src="img/nuhan-about.webp" alt="Nuhan Habib in a blue suit" loading="lazy"></div>
       <div class="meta"><span>Nuhan Habib</span><span>Developer · Dhaka</span></div>
       <dl class="stats">
         <div><dt class="sr-only">Projects</dt><dd class="v" data-count="20" data-suffix="+">20+</dd><dd class="k">Projects</dd></div>
